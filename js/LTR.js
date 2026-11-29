@@ -265,8 +265,8 @@
       'filters.social': 'سوشيال',
       'filters.motion': 'موشن',
 
-      'meta.title': 'أريج عوكل | مطورة ويب ومصممة مواقع — اطلب عرض سعر مجاني',
-      'meta.description': 'أريج عوكل — مطوّرة ومصمّمة مواقع. أبني مواقع وتطبيقات ويب تجعل الزائر يفهم نشاطك من أول نظرة.'
+      'meta.title': 'أريج عوكل | Areej Oukal — مطوّرة ومصمّمة مواقع',
+      'meta.description': 'أريج عوكل (Areej Oukal) مطوّرة ومصمّمة مواقع من فلسطين. أبني مواقع وتطبيقات ويب بـ Laravel وReact. عرض سعر مجاني.'
     },
 
     /* ============================================================
@@ -529,8 +529,8 @@
       'filters.social': 'Social',
       'filters.motion': 'Motion',
 
-      'meta.title': 'Areej Oukal — Web Developer & Designer | Get a free quote',
-      'meta.description': 'Areej Oukal — Web Developer & Designer. I build websites and web apps that make people get what you do the moment they land on your page.'
+      'meta.title': 'Areej Oukal | أريج عوكل — Web Developer & Designer',
+      'meta.description': 'Areej Oukal is a Palestinian full-stack web developer and UI/UX designer building websites and web apps with Laravel and React. Get a free quote.'
     }
   };
 
@@ -577,8 +577,16 @@
     document.title = get(lang, 'meta.title');
     const md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', get(lang, 'meta.description'));
-    const ogLocale = document.querySelector('meta[property="og:locale"]');
-    if (ogLocale) ogLocale.setAttribute('content', lang === 'ar' ? 'ar_AR' : 'en_US');
+    const setMeta = (sel, val) => {
+      const el = document.querySelector(sel);
+      if (el) el.setAttribute('content', val);
+    };
+    setMeta('meta[property="og:locale"]', lang === 'ar' ? 'ar_AR' : 'en_US');
+    setMeta('meta[property="og:locale:alternate"]', lang === 'ar' ? 'en_US' : 'ar_AR');
+    setMeta('meta[property="og:title"]', get(lang, 'meta.title'));
+    setMeta('meta[property="og:description"]', get(lang, 'meta.description'));
+    setMeta('meta[name="twitter:title"]', get(lang, 'meta.title'));
+    setMeta('meta[name="twitter:description"]', get(lang, 'meta.description'));
 
     window.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
   }
